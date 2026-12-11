@@ -1,5 +1,5 @@
 # القائمة المعتمدة للميزات الأساسية المتوقعة لكل مكان (FR-04)
-EXPECTED_FEATURES = [
+EXPECTED_FEATURES: list[str] = [
     # Physical Accessibility
     "wheelchair_access",
     "elevator",
@@ -14,16 +14,22 @@ EXPECTED_FEATURES = [
     "quiet_zone",
 ]
 
-VALID_STATUSES = {"confirmed", "unavailable", "unverified", "missing"}
+# الحالات المعتمدة بما فيها not_applicable للميزات التي لا تنطبق على طبيعة المكان
+VALID_STATUSES: set[str] = {
+    "confirmed",
+    "unavailable",
+    "unverified",
+    "missing",
+    "not_applicable",
+}
 
 
-def is_place_suitable(user_needs, place_features):
+def is_place_suitable(user_needs: list[str], place_features: dict[str, str]) -> bool:
     """
     Main Rule (امتداد منطقي لـ FR-01 و US-01):
     تتحقق مما إذا كانت جميع احتياجات المستخدم متوفرة ومؤكدة ('confirmed').
-    ترجع True إذا كانت مناسبة، و False إذا لم تكن مناسبة.
+    ترجع True عند تحقق الحد الكامل (100% من الاحتياجات مؤكدة)، و False إذا نقص احتياج واحد على الأقل.
     """
-    # التعامل مع Invalid Inputs
     if not isinstance(user_needs, list) or not isinstance(place_features, dict):
         raise TypeError("user_needs must be a list and place_features must be a dict.")
     if len(user_needs) == 0:
@@ -32,35 +38,32 @@ def is_place_suitable(user_needs, place_features):
     for need in user_needs:
         if not isinstance(need, str):
             raise ValueError("Each item in user_needs must be a string.")
-        
+
         status = place_features.get(need, "missing")
         if status not in VALID_STATUSES:
             raise ValueError(f"Invalid status '{status}' for feature '{need}'.")
 
-        # إذا كان أي احتياج غير مؤكد (unavailable, unverified, missing) فالمكان غير مناسب
         if status != "confirmed":
             return False
 
     return True
 
 
-def should_show_warning(place_features):
+def should_show_warning(place_features: dict[str, str]) -> bool:
     """
     Special Rule (مبنية على FR-04):
-    تتحقق مما إذا كانت هناك أي ميزة من EXPECTED_FEATURES ناقصة ('missing') أو غير موثقة ('unverified').
-    ترجع True لإظهار تحذير، و False إذا كانت جميع المعلومات موثقة.
+    تفحص الميزات المتوقعة (EXPECTED_FEATURES):
+    - ترجع False إذا كانت جميع الميزات موثقة ('confirmed', 'unavailable', أو 'not_applicable').
+    - ترجع True (تحذير) بمجرد وجود ميزة واحدة على الأقل حالتها 'missing' أو 'unverified'.
     """
-    # التعامل مع Invalid Inputs
     if not isinstance(place_features, dict):
         raise TypeError("place_features must be a dict.")
 
     for feature in EXPECTED_FEATURES:
-        # إذا لم تُذكر الميزة في بيانات المكان نعتبرها missing
         status = place_features.get(feature, "missing")
         if status not in VALID_STATUSES:
             raise ValueError(f"Invalid status '{status}' for feature '{feature}'.")
 
-        # إذا كانت ناقصة أو غير موثقة يتم تفعيل التحذير
         if status in ("missing", "unverified"):
             return True
 
