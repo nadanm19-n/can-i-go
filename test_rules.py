@@ -1,3 +1,5 @@
+from typing import Any
+
 import pytest
 
 from rules import EXPECTED_FEATURES, is_place_suitable, should_show_warning
@@ -87,8 +89,8 @@ def test_extra_invalid_input_empty_user_needs() -> None:
 def test_extra_invalid_input_non_dict_place_features() -> None:
     """Extra Test 2 - Non-dict place_features raises TypeError."""
     # Arrange
-    invalid_place_features = ["not_a_dict"]
+    invalid_place_features: Any = ["not_a_dict"]
 
     # Act & Assert
     with pytest.raises(TypeError):
-        should_show_warning(invalid_place_features)  # type: ignore[arg-type]ل
+        should_show_warning(invalid_place_features)
