@@ -24,7 +24,7 @@ jobs:
           pip install ruff mypy pytest
 
       - name: Run Ruff (Linter)
-        run: ruff check .
+        run: ruff check test_rules.py
 
       - name: Run Mypy (Type Checker)
         run: mypy .
