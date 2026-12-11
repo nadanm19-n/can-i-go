@@ -2,7 +2,6 @@ import pytest
 
 from rules import EXPECTED_FEATURES, is_place_suitable, should_show_warning
 
-
 # ==========================================================
 # 1. الاختبارات الأساسية الأربعة (Boundary Tests)
 # ==========================================================
