@@ -39,8 +39,7 @@ def is_place_suitable(user_needs: list[str], place_features: dict[str, str]) -> 
     # 2. Validate ALL user needs and their statuses
     for need in user_needs:
         if not isinstance(need, str):
-            raise ValueError("Each item in user_needs must be a string.")
-
+          raise TypeError("Each item in user_needs must be a string.")
         status = place_features.get(need, "missing")
 
         if status not in VALID_STATUSES:
