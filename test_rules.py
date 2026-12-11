@@ -91,4 +91,4 @@ def test_extra_invalid_input_non_dict_place_features() -> None:
 
     # Act & Assert
     with pytest.raises(TypeError):
-        should_show_warning(invalid_place_features)  # type: ignore[arg-type]
+        should_show_warning(invalid_place_features)  # type: ignore[arg-type]ل
