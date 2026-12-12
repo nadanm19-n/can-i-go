@@ -50,7 +50,9 @@ def is_place_suitable(user_needs: list[str], place_features: dict[str, str]) -> 
         if place_features.get(need, "missing") != "confirmed":
             return False
 
-    return Truedef should_show_warning(place_features: dict[str, str]) -> bool:
+    return True
+    
+def should_show_warning(place_features: dict[str, str]) -> bool:
     """
     Special Rule (مبنية على FR-04):
     تعرض تحذيرًا إذا كانت أي ميزة مفقودة أو غير مؤكدة.
