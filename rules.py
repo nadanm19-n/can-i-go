@@ -36,10 +36,11 @@ def is_place_suitable(user_needs: list[str], place_features: dict[str, str]) -> 
     if len(user_needs) == 0:
         raise ValueError("user_needs cannot be empty.")
 
-    # 2. Validate ALL user needs and their statuses
+ # 2. Validate ALL user needs and their statuses
     for need in user_needs:
         if not isinstance(need, str):
-raise ValueError("Each item in user_needs must be a string.")  # noqa: TRY004        status = place_features.get(need, "missing")
+            raise ValueError("Each item in user_needs must be a string.")  # noqa: TRY004
+        status = place_features.get(need, "missing")
 
         if status not in VALID_STATUSES:
             raise ValueError(f"Invalid status '{status}' for feature '{need}'.")
@@ -49,10 +50,7 @@ raise ValueError("Each item in user_needs must be a string.")  # noqa: TRY004   
         if place_features.get(need, "missing") != "confirmed":
             return False
 
-    return True
-
-
-def should_show_warning(place_features: dict[str, str]) -> bool:
+    return Truedef should_show_warning(place_features: dict[str, str]) -> bool:
     """
     Special Rule (مبنية على FR-04):
     تعرض تحذيرًا إذا كانت أي ميزة مفقودة أو غير مؤكدة.
